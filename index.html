@@ -231,32 +231,90 @@
     .edu-inst { font-size: 0.875rem; color: var(--indigo); margin-bottom: 8px; }
     .edu-desc { font-size: 0.875rem; color: var(--muted); }
 
-    /* ── SKILLS ── */
+    /* ══════════════════════════════════════════
+       ── SKILLS — Card Grid Layout ──
+    ══════════════════════════════════════════ */
     #skills { background: var(--bg2); }
-    .skills-outer { display: flex; flex-direction: column; gap: 36px; }
-    .skill-row-label {
-      font-family: 'Syne', sans-serif; font-size: 0.68rem; font-weight: 700;
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan);
-      margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+
+    .skills-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
-    .skill-row-label i { font-size: 0.85rem; }
-    .skill-row-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 16px; border-radius: var(--radius);
-      background: var(--card-bg); border: 1px solid var(--border);
-      font-size: 0.845rem; color: var(--text); font-weight: 500;
-      transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+    @media(max-width: 900px) { .skills-card-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 560px) { .skills-card-grid { grid-template-columns: 1fr; } }
+
+    .skill-cat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-top: 2px solid var(--cyan);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+      position: relative;
+    }
+    .skill-cat-card:hover {
+      border-color: rgba(0,212,255,0.35);
+      border-top-color: var(--cyan);
+      box-shadow: 0 0 32px rgba(0,212,255,0.1), 0 8px 32px rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+    }
+
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .skill-cat-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .skill-cat-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 99px;
+      background: rgba(0,212,255,0.12);
+      border: 1px solid rgba(0,212,255,0.25);
+      color: var(--cyan);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .skill-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 400;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
       cursor: default;
+      white-space: nowrap;
     }
-    .skill-tag:hover {
-      border-color: var(--indigo); background: rgba(108,99,255,0.1);
-      transform: translateY(-2px); box-shadow: 0 4px 16px rgba(108,99,255,0.2);
+    .skill-pill:hover {
+      border-color: rgba(0,212,255,0.45);
+      color: var(--text);
+      background: rgba(0,212,255,0.07);
     }
-    .skill-tag .stag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
-    .skill-tag.expert { border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.08); }
-    .skill-tag.expert .stag-dot { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+    /* ══════════════════════════════════════════ */
 
     /* ── PROJECTS ── */
     #projects { background: var(--bg); }
@@ -339,7 +397,6 @@
     @media(prefers-reduced-motion: reduce) {
       .blob, .pulse-ring { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .skill-bar-fill { transition: none; }
     }
   </style>
 </head>
@@ -360,7 +417,7 @@
       <a href="#projects">Projects</a>
       <a href="#certs">Certifications</a>
       <a href="#contact">Contact</a>
-      <a href="#" class="btn btn-primary nav-cta" id="downloadResume"><i class="fas fa-download"></i> Resume</a>
+      <a href="Vemuri Abhiram_Resume.pdf" class="btn btn-primary nav-cta" id="downloadResume" download><i class="fas fa-download"></i> Resume</a>
     </div>
     <button id="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
   </div>
@@ -371,7 +428,7 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
-        <p class="hero-eyebrow">Open to AI/ML Jobs &amp;  Internships</p>
+        <p class="hero-eyebrow">Open to AI/ML Jobs &amp; Internships</p>
         <h1 class="hero-name">Vemuri Abhiram</h1>
         <div class="hero-role">
           <span id="typed-text" class="typed-wrapper"></span>
@@ -502,7 +559,6 @@
           <span class="chip">Full-Stack Dev</span>
           <span class="chip">LLM Integration</span>
           <span class="chip">Vector Search</span>
-          <span class="chip">Medical Imaging</span>
         </div>
       </div>
     </div>
@@ -567,72 +623,100 @@
   <div class="container">
     <p class="section-label">What I work with</p>
     <h2 class="section-title">Technical <span>Skills</span></h2>
-    <div class="skills-outer reveal">
 
-      <!-- Machine Learning & AI -->
-      <div>
-        <div class="skill-row-label"><i class="fas fa-brain"></i> Machine Learning &amp; AI</div>
-        <div class="skill-tags">
-          <span class="skill-tag expert"><span class="stag-dot"></span>TensorFlow</span>
-          <span class="skill-tag expert"><span class="stag-dot"></span>Keras</span>
-          <span class="skill-tag expert"><span class="stag-dot"></span>Scikit-Learn</span>
-          <span class="skill-tag"><span class="stag-dot"></span>OpenCV</span>
-          <span class="skill-tag"><span class="stag-dot"></span>MTCNN</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Pandas</span>
-          <span class="skill-tag"><span class="stag-dot"></span>NumPy</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Matplotlib</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Medical Imaging</span>
+    <div class="skills-card-grid reveal">
+
+      <!-- Programming Languages -->
+      <div class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-title">Programming Languages</div>
+          <span class="skill-cat-badge">7</span>
+        </div>
+        <div class="skill-pill-group">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">C</span>
+          <span class="skill-pill">HTML5</span>
+          <span class="skill-pill">CSS3</span>
         </div>
       </div>
 
-      <!-- Programming Languages -->
-      <div>
-        <div class="skill-row-label"><i class="fas fa-code"></i> Programming Languages</div>
-        <div class="skill-tags">
-          <span class="skill-tag expert"><span class="stag-dot"></span>Python</span>
-          <span class="skill-tag expert"><span class="stag-dot"></span>JavaScript</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Java</span>
-          <span class="skill-tag"><span class="stag-dot"></span>SQL</span>
-          <span class="skill-tag"><span class="stag-dot"></span>C</span>
-          <span class="skill-tag"><span class="stag-dot"></span>HTML5</span>
-          <span class="skill-tag"><span class="stag-dot"></span>CSS3</span>
+      <!-- Machine Learning & AI -->
+      <div class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-title">Machine Learning &amp; AI</div>
+          <span class="skill-cat-badge">8</span>
+        </div>
+        <div class="skill-pill-group">
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">Keras</span>
+          <span class="skill-pill">Scikit-Learn</span>
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">NumPy</span>
+          <span class="skill-pill">Matplotlib</span>
+          <span class="skill-pill">LangChain</span>
+          <span class="skill-pill">Ollama</span>
+        </div>
+      </div>
+
+      <!-- Computer Vision -->
+      <div class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-title">Computer Vision &amp; Image Processing</div>
+          <span class="skill-cat-badge">3</span>
+        </div>
+        <div class="skill-pill-group">
+          <span class="skill-pill">OpenCV</span>
+          <span class="skill-pill">MTCNN</span>
+          <span class="skill-pill">Image Processing</span>
         </div>
       </div>
 
       <!-- Frontend & 3D -->
-      <div>
-        <div class="skill-row-label"><i class="fas fa-layer-group"></i> Frontend &amp; 3D</div>
-        <div class="skill-tags">
-          <span class="skill-tag expert"><span class="stag-dot"></span>React.js</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Blender</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Streamlit</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Tailwind CSS</span>
+      <div class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-title">Frontend &amp; 3D</div>
+          <span class="skill-cat-badge">4</span>
+        </div>
+        <div class="skill-pill-group">
+          <span class="skill-pill">React.js</span>
+          <span class="skill-pill">Tailwind CSS</span>
+          <span class="skill-pill">Streamlit</span>
+          <span class="skill-pill">Blender</span>
         </div>
       </div>
 
       <!-- Backend & Databases -->
-      <div>
-        <div class="skill-row-label"><i class="fas fa-server"></i> Backend &amp; Databases</div>
-        <div class="skill-tags">
-          <span class="skill-tag expert"><span class="stag-dot"></span>Node.js</span>
-          <span class="skill-tag expert"><span class="stag-dot"></span>Express.js</span>
-          <span class="skill-tag"><span class="stag-dot"></span>MongoDB</span>
-          <span class="skill-tag"><span class="stag-dot"></span>MySQL</span>
-          <span class="skill-tag"><span class="stag-dot"></span>ChromaDB</span>
+      <div class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-title">Backend &amp; Databases</div>
+          <span class="skill-cat-badge">5</span>
+        </div>
+        <div class="skill-pill-group">
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">Express.js</span>
+          <span class="skill-pill">MongoDB</span>
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">ChromaDB</span>
         </div>
       </div>
 
       <!-- Tools & Platforms -->
-      <div>
-        <div class="skill-row-label"><i class="fas fa-tools"></i> Tools &amp; Platforms</div>
-        <div class="skill-tags">
-          <span class="skill-tag expert"><span class="stag-dot"></span>Google Colab</span>
-          <span class="skill-tag expert"><span class="stag-dot"></span>Git / GitHub</span>
-          <span class="skill-tag"><span class="stag-dot"></span>LangChain</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Ollama</span>
-          <span class="skill-tag"><span class="stag-dot"></span>VS Code</span>
-          <span class="skill-tag"><span class="stag-dot"></span>PyCharm</span>
-          <span class="skill-tag"><span class="stag-dot"></span>Gemini API</span>
+      <div class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-title">Tools &amp; Platforms</div>
+          <span class="skill-cat-badge">7</span>
+        </div>
+        <div class="skill-pill-group">
+          <span class="skill-pill">Git / GitHub</span>
+          <span class="skill-pill">Google Colab</span>
+          <span class="skill-pill">VS Code</span>
+          <span class="skill-pill">PyCharm</span>
+          <span class="skill-pill">Gemini API</span>
+          <span class="skill-pill">Vector Search</span>
+          <span class="skill-pill">LLM Integration</span>
         </div>
       </div>
 
@@ -647,7 +731,6 @@
     <h2 class="section-title">Featured <span>Projects</span></h2>
     <div class="projects-grid">
 
-      <!-- Project 1: AI Log Service -->
       <div class="project-card project-featured reveal">
         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&h=300" alt="Dashboard and data monitoring" class="project-img" />
         <div class="project-body">
@@ -663,7 +746,6 @@
         </div>
       </div>
 
-      <!-- Project 2: Alzheimer's Detection -->
       <div class="project-card project-featured reveal">
         <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=600&h=300" alt="Brain MRI medical imaging scan" class="project-img" />
         <div class="project-body">
@@ -679,7 +761,6 @@
         </div>
       </div>
 
-      <!-- Project 3: AI Doctor -->
       <div class="project-card reveal">
         <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&h=300" alt="Doctor using digital tablet for medical AI" class="project-img" />
         <div class="project-body">
@@ -695,7 +776,6 @@
         </div>
       </div>
 
-      <!-- Project 4: Face & Danger Detection -->
       <div class="project-card reveal">
         <img src="https://images.unsplash.com/photo-1587440871875-191322ee64b0?auto=format&fit=crop&w=600&h=300" alt="Security camera surveillance system" class="project-img" />
         <div class="project-body">
@@ -711,7 +791,6 @@
         </div>
       </div>
 
-      <!-- Project 5: SabuSpec -->
       <div class="project-card reveal">
         <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=600&h=300" alt="Motorcycle parked on road" class="project-img" />
         <div class="project-body">
@@ -838,15 +917,12 @@
 </footer>
 
 <script>
-  /* ── Year ── */
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  /* ── Nav scroll effect ── */
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
   });
 
-  /* ── Hamburger ── */
   document.getElementById('hamburger').addEventListener('click', () => {
     const nl = document.getElementById('navLinks');
     nl.classList.toggle('open');
@@ -859,18 +935,16 @@
     });
   });
 
-  /* ── Resume download placeholder ── */
   document.getElementById('downloadResume').addEventListener('click', (e) => {
-  e.preventDefault();
-  const a = document.createElement('a');
-  a.href = 'Vemuri_Abhiram_Resume.pdf';
-  a.download = 'Vemuri_Abhiram_Resume.pdf';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+    e.preventDefault();
+    const a = document.createElement('a');
+    a.href = 'Vemuri_Abhiram_Resume.pdf';
+    a.download = 'Vemuri_Abhiram_Resume.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   });
 
-  /* ── Typewriter ── */
   const roles = ['AI/ML Engineer', 'Deep Learning Researcher', 'Full-Stack Developer', 'Computer Vision Builder'];
   let ri = 0, ci = 0, del = false;
   const el = document.getElementById('typed-text');
@@ -887,16 +961,12 @@
   }
   type();
 
-  /* ── Scroll reveal ── */
   const revealEls = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
   }, { threshold: 0.1 });
   revealEls.forEach(el => observer.observe(el));
 
-  /* ── Skill bars (removed — using tag layout now) ── */
-
-  /* ── Second resume button ── */
   const dr2 = document.getElementById('downloadResume2');
   if (dr2) dr2.addEventListener('click', (e) => {
     e.preventDefault();
