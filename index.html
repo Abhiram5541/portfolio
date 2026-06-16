@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vemuri Abhiram — AI/ML Engineer portfolio showcasing deep learning, full-stack, and research projects." />
+  <title>Vemuri Abhiram | AI/ML Engineer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #050C1A;
+      --bg2:       #0A1628;
+      --bg3:       #0F1F38;
+      --indigo:    #6C63FF;
+      --cyan:      #00D4FF;
+      --text:      #E8EDF5;
+      --muted:     #8892A4;
+      --border:    rgba(108,99,255,0.18);
+      --glow:      0 0 40px rgba(108,99,255,0.25);
+      --card-bg:   rgba(255,255,255,0.04);
+      --radius:    12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 48px;
+    }
+    .section-title span { color: var(--indigo); }
+    .chip {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.3);
+      color: #a5a0ff;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px;
+      border-radius: 99px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-primary:hover { background: #5A52E0; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,99,255,0.4); }
+    .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); transform: translateY(-2px); }
+
+    /* Animated gradient background blobs */
+    .blob {
+      position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.12; pointer-events: none; z-index: 0;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--indigo); top: -100px; left: -150px; animation: blobMove1 18s ease-in-out infinite alternate; }
+    .blob-2 { width: 400px; height: 400px; background: var(--cyan); bottom: 0; right: -100px; animation: blobMove2 22s ease-in-out infinite alternate; }
+    @keyframes blobMove1 { from { transform: translate(0,0) scale(1); } to { transform: translate(60px,80px) scale(1.15); } }
+    @keyframes blobMove2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-60px,-80px) scale(1.1); } }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(5,12,26,0.8);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 40px rgba(0,0,0,0.4); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+      color: var(--text); text-decoration: none; letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--indigo); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { margin-left: 16px; }
+    #hamburger { display: none; background: none; border: none; color: var(--text); font-size: 1.3rem; cursor: pointer; }
+    @media(max-width:768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--bg2); padding: 20px 24px 24px; gap: 16px; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      #hamburger { display: block; }
+      .nav-cta { display: none; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 100px 0 80px; position: relative;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media(max-width:768px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .hero-visual { display: none; } }
+    .hero-eyebrow {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 16px;
+    }
+    .hero-name {
+      font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800;
+      line-height: 1.1; color: var(--text); margin-bottom: 8px;
+    }
+    .hero-role {
+      font-family: 'Syne', sans-serif; font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 600;
+      line-height: 1.2; margin-bottom: 24px;
+    }
+    .hero-role .typed-wrapper { display: inline-block; color: var(--indigo); border-right: 2px solid var(--indigo); padding-right: 4px; white-space: nowrap; overflow: hidden; }
+    .hero-desc { color: var(--muted); max-width: 440px; margin-bottom: 36px; font-size: 1rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 32px; margin-top: 48px; }
+    .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--text); }
+    .hero-stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    /* Visual card */
+    .hero-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-code-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 28px; width: 100%; max-width: 380px;
+      box-shadow: var(--glow);
+      font-family: 'DM Mono', 'Fira Mono', monospace;
+    }
+    .code-bar { display: flex; gap: 7px; margin-bottom: 20px; }
+    .code-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .code-dot.r { background: #FF5F57; }
+    .code-dot.y { background: #FFBD2E; }
+    .code-dot.g { background: #28CA42; }
+    .code-lines { font-size: 0.82rem; line-height: 1.9; }
+    .cl-comment { color: #6B7A90; }
+    .cl-key { color: var(--indigo); }
+    .cl-str { color: var(--cyan); }
+    .cl-val { color: #E9C46A; }
+    .cl-fn { color: #FF8C69; }
+    .cl-indent { margin-left: 16px; }
+    .pulse-ring {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 120px; height: 120px; border-radius: 50%;
+      border: 2px solid rgba(108,99,255,0.3);
+      animation: pulseRing 2.5s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: start; }
+    @media(max-width:768px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .about-meta-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px;
+    }
+    .about-meta-row { display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-start; }
+    .about-meta-row:last-child { margin-bottom: 0; }
+    .about-meta-icon { color: var(--indigo); font-size: 0.9rem; margin-top: 3px; min-width: 16px; }
+    .about-meta-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .about-meta-val { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+    .about-body p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 1rem; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--bg); }
+    .edu-timeline { position: relative; padding-left: 32px; }
+    .edu-timeline::before {
+      content: ''; position: absolute; left: 6px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--indigo), transparent);
+    }
+    .edu-item { position: relative; margin-bottom: 40px; }
+    .edu-dot {
+      position: absolute; left: -32px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--indigo); border: 3px solid var(--bg);
+      box-shadow: 0 0 12px rgba(108,99,255,0.6);
+    }
+    .edu-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 28px; transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .edu-card:hover { border-color: rgba(108,99,255,0.4); box-shadow: var(--glow); }
+    .edu-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .edu-period { font-size: 0.8rem; color: var(--cyan); font-weight: 500; white-space: nowrap; }
+    .edu-inst { font-size: 0.875rem; color: var(--indigo); margin-bottom: 8px; }
+    .edu-desc { font-size: 0.875rem; color: var(--muted); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg2); }
+    .skills-outer { display: flex; flex-direction: column; gap: 36px; }
+    .skill-row-label {
+      font-family: 'Syne', sans-serif; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .skill-row-label i { font-size: 0.85rem; }
+    .skill-row-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: var(--radius);
+      background: var(--card-bg); border: 1px solid var(--border);
+      font-size: 0.845rem; color: var(--text); font-weight: 500;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      border-color: var(--indigo); background: rgba(108,99,255,0.1);
+      transform: translateY(-2px); box-shadow: 0 4px 16px rgba(108,99,255,0.2);
+    }
+    .skill-tag .stag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
+    .skill-tag.expert { border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.08); }
+    .skill-tag.expert .stag-dot { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .project-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover { border-color: rgba(108,99,255,0.4); transform: translateY(-6px); box-shadow: var(--glow); }
+    .project-img { width: 100%; height: 200px; object-fit: cover; }
+    .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .project-date { font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+    .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 16px; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .project-links { display: flex; gap: 14px; }
+    .project-link { font-size: 0.8rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .project-link:hover { color: var(--indigo); }
+    .project-featured {
+      border-color: rgba(108,99,255,0.35);
+      background: linear-gradient(135deg, rgba(108,99,255,0.06), rgba(0,212,255,0.03));
+    }
+
+    /* ── CERTIFICATIONS ── */
+    #certs { background: var(--bg2); }
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .cert-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .cert-card:hover { border-color: rgba(0,212,255,0.35); box-shadow: 0 0 32px rgba(0,212,255,0.15); }
+    .cert-icon { font-size: 1.6rem; margin-bottom: 14px; }
+    .cert-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 8px; line-height: 1.4; }
+    .cert-issuer { font-size: 0.8rem; color: var(--indigo); margin-bottom: 4px; }
+    .cert-date { font-size: 0.78rem; color: var(--muted); }
+    .cert-desc { font-size: 0.82rem; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: start; }
+    @media(max-width:768px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-intro { grid-column: 1 / -1; }
+    .contact-intro p { color: var(--muted); max-width: 600px; line-height: 1.8; margin-bottom: 40px; }
+    .contact-detail { display: flex; align-items: center; gap: 14px; }
+    .contact-detail-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(108,99,255,0.12); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--indigo); font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-detail-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-detail-val { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+    .contact-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 28px; transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .contact-card:hover { border-color: rgba(108,99,255,0.4); box-shadow: var(--glow); }
+    .social-row { display: flex; gap: 12px; margin-top: 0; }
+    .social-btn {
+      width: 44px; height: 44px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card-bg);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none; transition: all 0.2s; font-size: 1.1rem;
+    }
+    .social-btn:hover { border-color: var(--indigo); color: var(--indigo); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(108,99,255,0.3); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 32px 24px; text-align: center;
+    }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+    footer strong { color: var(--text); }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Misc ── */
+    @media(prefers-reduced-motion: reduce) {
+      .blob, .pulse-ring { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .skill-bar-fill { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Ambient blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">VA<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="btn btn-primary nav-cta" id="downloadResume"><i class="fas fa-download"></i> Resume</a>
+    </div>
+    <button id="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Open to AI/ML Internships &amp; Research Roles</p>
+        <h1 class="hero-name">Vemuri Abhiram</h1>
+        <div class="hero-role">
+          <span id="typed-text" class="typed-wrapper"></span>
+        </div>
+        <p class="hero-desc">
+          Final-year B.Tech student at Anurag University specialising in AI &amp; Machine Learning.
+          I build intelligent systems — from deep learning pipelines to full-stack AI products.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">5+</div>
+            <div class="hero-stat-label">Projects Built</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4</div>
+            <div class="hero-stat-label">Certifications</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">2026</div>
+            <div class="hero-stat-label">Graduating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-code-card">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <div class="code-lines">
+            <div><span class="cl-comment"># Tri-modal Alzheimer's detection</span></div>
+            <div><span class="cl-key">import</span> <span class="cl-val">tensorflow</span> as tf</div>
+            <div>&nbsp;</div>
+            <div><span class="cl-fn">def</span> <span class="cl-str">fuse_modalities</span>(mri, ct, pet):</div>
+            <div class="cl-indent"><span class="cl-key">mri_feat</span>  = encoder(mri)</div>
+            <div class="cl-indent"><span class="cl-key">ct_feat</span>   = encoder(ct)</div>
+            <div class="cl-indent"><span class="cl-key">pet_feat</span>  = encoder(pet)</div>
+            <div class="cl-indent"><span class="cl-key">fused</span> = tf.<span class="cl-fn">concat</span>(</div>
+            <div class="cl-indent" style="margin-left:32px">[mri_feat, ct_feat, pet_feat])</div>
+            <div class="cl-indent"><span class="cl-key">return</span> classifier(fused)</div>
+            <div>&nbsp;</div>
+            <div><span class="cl-comment"># accuracy: 94.2% ↑ vs single-modal</span></div>
+          </div>
+        </div>
+        <div class="pulse-ring"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="section">
+  <div class="container">
+    <p class="section-label">Who I am</p>
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-meta-card">
+          <div class="about-meta-row">
+            <i class="fas fa-user about-meta-icon"></i>
+            <div>
+              <div class="about-meta-label">Full Name</div>
+              <div class="about-meta-val">Vemuri Abhiram</div>
+            </div>
+          </div>
+          <div class="about-meta-row">
+            <i class="fas fa-envelope about-meta-icon"></i>
+            <div>
+              <div class="about-meta-label">Email</div>
+              <div class="about-meta-val">vemuriabhiram@outlook.com</div>
+            </div>
+          </div>
+          <div class="about-meta-row">
+            <i class="fas fa-phone about-meta-icon"></i>
+            <div>
+              <div class="about-meta-label">Phone</div>
+              <div class="about-meta-val">+91 9121029016</div>
+            </div>
+          </div>
+          <div class="about-meta-row">
+            <i class="fas fa-map-marker-alt about-meta-icon"></i>
+            <div>
+              <div class="about-meta-label">Location</div>
+              <div class="about-meta-val">Malkajgiri, Telangana</div>
+            </div>
+          </div>
+          <div class="about-meta-row">
+            <i class="fas fa-graduation-cap about-meta-icon"></i>
+            <div>
+              <div class="about-meta-label">University</div>
+              <div class="about-meta-val">Anurag University</div>
+            </div>
+          </div>
+          <div class="about-meta-row">
+            <i class="fas fa-language about-meta-icon"></i>
+            <div>
+              <div class="about-meta-label">Languages</div>
+              <div class="about-meta-val">English · Telugu · Hindi</div>
+            </div>
+          </div>
+          <div class="about-meta-row">
+            <i class="fas fa-heart about-meta-icon"></i>
+            <div>
+              <div class="about-meta-label">Interests</div>
+              <div class="about-meta-val">Generative AI · Chess · Open Source</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-body reveal">
+        <p>
+          I'm a final-year B.Tech student specialising in Artificial Intelligence &amp; Machine Learning at Anurag University.
+          My work sits at the intersection of deep learning research and practical engineering — I'm just as comfortable training
+          multi-modal neural networks as I am building the full-stack product that wraps them.
+        </p>
+        <p>
+          Recent highlights include a <strong style="color:var(--text)">tri-modal Alzheimer's detection model</strong> combining MRI, CT, and PET data,
+          and a <strong style="color:var(--text)">real-time Teamcenter log-monitoring service</strong> powered by LLM-driven analysis and vector search.
+          I'm actively seeking AI/ML internships and research roles where I can contribute at scale.
+        </p>
+        <p>
+          Outside of code, I'm a strategic chess player, an open-source contributor, and an avid follower of generative AI research.
+        </p>
+        <div class="about-tags">
+          <span class="chip">Deep Learning</span>
+          <span class="chip">Computer Vision</span>
+          <span class="chip">Full-Stack Dev</span>
+          <span class="chip">LLM Integration</span>
+          <span class="chip">Vector Search</span>
+          <span class="chip">Medical Imaging</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education" class="section">
+  <div class="container">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title"><span>Education</span></h2>
+    <div class="edu-timeline">
+
+      <div class="edu-item reveal">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-header">
+            <div>
+              <div class="edu-degree">B.Tech — Artificial Intelligence &amp; Machine Learning</div>
+              <div class="edu-inst">Anurag University, Ghatkesar, Telangana</div>
+            </div>
+            <span class="edu-period">Aug 2022 – Present</span>
+          </div>
+          <p class="edu-desc">Pursuing core coursework in machine learning algorithms, deep learning architectures, computer vision, NLP, and data engineering. Active in AI research projects and lab work.</p>
+        </div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-header">
+            <div>
+              <div class="edu-degree">Intermediate Education (MPC)</div>
+              <div class="edu-inst">Sri Chaitanya Junior College, ECIL, Telangana</div>
+            </div>
+            <span class="edu-period">Aug 2020 – May 2022</span>
+          </div>
+          <p class="edu-desc">Focused on Mathematics, Physics, and Chemistry with a strong analytical foundation.</p>
+        </div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-header">
+            <div>
+              <div class="edu-degree">Secondary School Certificate</div>
+              <div class="edu-inst">Bhavan's Sri Ramakrishna Vidyalaya, Sainikpuri, Telangana</div>
+            </div>
+            <span class="edu-period">May 2010 – Mar 2020</span>
+          </div>
+          <p class="edu-desc">Completed schooling with a focus on Science and Mathematics.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills" class="section">
+  <div class="container">
+    <p class="section-label">What I work with</p>
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+    <div class="skills-outer reveal">
+
+      <!-- Machine Learning & AI -->
+      <div>
+        <div class="skill-row-label"><i class="fas fa-brain"></i> Machine Learning &amp; AI</div>
+        <div class="skill-tags">
+          <span class="skill-tag expert"><span class="stag-dot"></span>TensorFlow</span>
+          <span class="skill-tag expert"><span class="stag-dot"></span>Keras</span>
+          <span class="skill-tag expert"><span class="stag-dot"></span>Scikit-Learn</span>
+          <span class="skill-tag"><span class="stag-dot"></span>OpenCV</span>
+          <span class="skill-tag"><span class="stag-dot"></span>MTCNN</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Pandas</span>
+          <span class="skill-tag"><span class="stag-dot"></span>NumPy</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Matplotlib</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Medical Imaging</span>
+        </div>
+      </div>
+
+      <!-- Programming Languages -->
+      <div>
+        <div class="skill-row-label"><i class="fas fa-code"></i> Programming Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag expert"><span class="stag-dot"></span>Python</span>
+          <span class="skill-tag expert"><span class="stag-dot"></span>JavaScript</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Java</span>
+          <span class="skill-tag"><span class="stag-dot"></span>SQL</span>
+          <span class="skill-tag"><span class="stag-dot"></span>C</span>
+          <span class="skill-tag"><span class="stag-dot"></span>HTML5</span>
+          <span class="skill-tag"><span class="stag-dot"></span>CSS3</span>
+        </div>
+      </div>
+
+      <!-- Frontend & 3D -->
+      <div>
+        <div class="skill-row-label"><i class="fas fa-layer-group"></i> Frontend &amp; 3D</div>
+        <div class="skill-tags">
+          <span class="skill-tag expert"><span class="stag-dot"></span>React.js</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Blender</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Streamlit</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Tailwind CSS</span>
+        </div>
+      </div>
+
+      <!-- Backend & Databases -->
+      <div>
+        <div class="skill-row-label"><i class="fas fa-server"></i> Backend &amp; Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag expert"><span class="stag-dot"></span>Node.js</span>
+          <span class="skill-tag expert"><span class="stag-dot"></span>Express.js</span>
+          <span class="skill-tag"><span class="stag-dot"></span>MongoDB</span>
+          <span class="skill-tag"><span class="stag-dot"></span>MySQL</span>
+          <span class="skill-tag"><span class="stag-dot"></span>ChromaDB</span>
+        </div>
+      </div>
+
+      <!-- Tools & Platforms -->
+      <div>
+        <div class="skill-row-label"><i class="fas fa-tools"></i> Tools &amp; Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag expert"><span class="stag-dot"></span>Google Colab</span>
+          <span class="skill-tag expert"><span class="stag-dot"></span>Git / GitHub</span>
+          <span class="skill-tag"><span class="stag-dot"></span>LangChain</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Ollama</span>
+          <span class="skill-tag"><span class="stag-dot"></span>VS Code</span>
+          <span class="skill-tag"><span class="stag-dot"></span>PyCharm</span>
+          <span class="skill-tag"><span class="stag-dot"></span>Gemini API</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects" class="section">
+  <div class="container">
+    <p class="section-label">Things I've built</p>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <!-- Project 1: AI Log Service -->
+      <div class="project-card project-featured reveal">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&h=300" alt="Dashboard and data monitoring" class="project-img" />
+        <div class="project-body">
+          <div class="project-date">Feb 2026 – Mar 2026</div>
+          <div class="project-title">AI Automated Log Service</div>
+          <p class="project-desc">Real-time Teamcenter monitoring solution featuring log ingestion, ChromaDB-based vector search, live dashboarding, and LLM-driven issue analysis for fault-tolerant observability.</p>
+          <div class="project-tech">
+            <span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">ChromaDB</span><span class="chip">LangChain</span><span class="chip">Ollama</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Abhiram5541" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Alzheimer's Detection -->
+      <div class="project-card project-featured reveal">
+        <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=600&h=300" alt="Brain MRI medical imaging scan" class="project-img" />
+        <div class="project-body">
+          <div class="project-date">Oct 2025</div>
+          <div class="project-title">Early Alzheimer's Detection — Tri-Modal Fusion</div>
+          <p class="project-desc">Built a tri-modal deep learning model fusing MRI, CT, and PET features to improve early Alzheimer's detection accuracy over single-modality baselines, using ADNI and OASIS datasets.</p>
+          <div class="project-tech">
+            <span class="chip">Python</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Medical Imaging</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Abhiram5541" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: AI Doctor -->
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&h=300" alt="Doctor using digital tablet for medical AI" class="project-img" />
+        <div class="project-body">
+          <div class="project-date">Feb 2025</div>
+          <div class="project-title">Online AI Doctor with Interactive 3D Model</div>
+          <p class="project-desc">Web-based AI diagnostic platform with an interactive 3D human model for visual health feedback. Integrates Gemini API for LLM-powered guidance and Blender-rendered 3D assets.</p>
+          <div class="project-tech">
+            <span class="chip">MERN Stack</span><span class="chip">Gemini API</span><span class="chip">Blender</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Abhiram5541" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: Face & Danger Detection -->
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1587440871875-191322ee64b0?auto=format&fit=crop&w=600&h=300" alt="Security camera surveillance system" class="project-img" />
+        <div class="project-body">
+          <div class="project-date">Sep 2024</div>
+          <div class="project-title">AI-Based Face &amp; Danger Detection System</div>
+          <p class="project-desc">Real-time smart surveillance system using CNN-based live vision pipelines — detects faces and identifies threats from live video, triggering instant security alerts.</p>
+          <div class="project-tech">
+            <span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">TensorFlow</span><span class="chip">MTCNN</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Abhiram5541" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5: SabuSpec -->
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=600&h=300" alt="Motorcycle parked on road" class="project-img" />
+        <div class="project-body">
+          <div class="project-date">2024</div>
+          <div class="project-title">SabuSpec — Bike Parts &amp; Custom Plate Store</div>
+          <p class="project-desc">E-commerce platform for bike parts with dynamic number plate customisation, product search, and secure order placement — built with Node.js, Express, and MongoDB.</p>
+          <div class="project-tech">
+            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Abhiram5541" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certs" class="section">
+  <div class="container">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid">
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🐍</div>
+        <div class="cert-title">Python for Data Science</div>
+        <div class="cert-issuer">NPTEL — Skill India</div>
+        <div class="cert-date">February 2025</div>
+        <div class="cert-desc">Core Python, data analysis, statistical methods, and exploratory visualisation for data science workflows.</div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-title">CCNA: Introduction to Networks</div>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-date">December 2024</div>
+        <div class="cert-desc">IP addressing, Ethernet, network protocols, and hands-on router/switch configuration.</div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">📊</div>
+        <div class="cert-title">Data Analytics Essentials</div>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-date">November 2024</div>
+        <div class="cert-desc">Data collection, cleaning, visualisation, and decision-support analytics in real-world scenarios.</div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🔐</div>
+        <div class="cert-title">Cybersecurity Essentials</div>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-date">July 2024</div>
+        <div class="cert-desc">Threat analysis, cryptography, network security fundamentals, and risk management principles.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="section">
+  <div class="container">
+    <p class="section-label">Let's connect</p>
+    <h2 class="section-title">Get in <span>Touch</span></h2>
+    <div class="contact-grid">
+
+      <div class="contact-intro reveal">
+        <p>I'm actively looking for AI/ML internship and research opportunities. Whether you have a role in mind, want to collaborate on a project, or just want to say hello — my inbox is always open.</p>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val">vemuriabhiram@outlook.com</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-val">+91 9121029016</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-val">Malkajgiri, Telangana, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal" style="grid-column: 1 / -1;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+          <div>
+            <div class="contact-detail-label" style="margin-bottom:6px;">Find me on</div>
+            <div class="social-row">
+              <a href="https://linkedin.com/in/abhi2164" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/Abhiram5541" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <a href="#" id="downloadResume2" class="btn btn-primary"><i class="fas fa-download"></i> Download Resume</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Designed &amp; built by <strong>Vemuri Abhiram</strong> · © <span id="yr"></span> All rights reserved.</p>
+</footer>
+
+<script>
+  /* ── Year ── */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ── Nav scroll effect ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    const nl = document.getElementById('navLinks');
+    nl.classList.toggle('open');
+    document.querySelector('#hamburger i').className = nl.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+  });
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+      document.querySelector('#hamburger i').className = 'fas fa-bars';
+    });
+  });
+
+  /* ── Resume download placeholder ── */
+  document.getElementById('downloadResume').addEventListener('click', (e) => {
+  e.preventDefault();
+  const a = document.createElement('a');
+  a.href = 'Vemuri_Abhiram_Resume.pdf';
+  a.download = 'Vemuri_Abhiram_Resume.pdf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  });
+
+  /* ── Typewriter ── */
+  const roles = ['AI/ML Engineer', 'Deep Learning Researcher', 'Full-Stack Developer', 'Computer Vision Builder'];
+  let ri = 0, ci = 0, del = false;
+  const el = document.getElementById('typed-text');
+  function type() {
+    const cur = roles[ri];
+    if (!del) {
+      el.textContent = cur.slice(0, ++ci);
+      if (ci === cur.length) { del = true; setTimeout(type, 1600); return; }
+    } else {
+      el.textContent = cur.slice(0, --ci);
+      if (ci === 0) { del = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, del ? 48 : 85);
+  }
+  type();
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── Skill bars (removed — using tag layout now) ── */
+
+  /* ── Second resume button ── */
+  const dr2 = document.getElementById('downloadResume2');
+  if (dr2) dr2.addEventListener('click', (e) => {
+    e.preventDefault();
+    const a = document.createElement('a');
+    a.href = 'Vemuri_Abhiram_Resume.pdf';
+    a.download = 'Vemuri_Abhiram_Resume.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+</script>
+</body>
+</html>
